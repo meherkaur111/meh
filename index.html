@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aqqrue Studio — Reel Workflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- top bar -->
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Aqqrue Studio">
+      <span class="logomark"><span class="logomark__word">AQQRUE</span><span class="logomark__cell"></span></span>
+      <span class="brand__studio">studio</span>
+    </a>
+    <button class="reset" id="resetBtn" title="Start over">Start over</button>
+  </header>
+
+  <!-- stepper -->
+  <nav class="stepper" id="stepper" aria-label="Workflow progress">
+    <div class="stepper__line"><span class="stepper__fill" id="stepperFill"></span></div>
+    <ol class="stepper__nodes">
+      <li class="snode is-current" data-node="0"><span class="snode__dot">1</span><span class="snode__label">Add link</span></li>
+      <li class="snode" data-node="1"><span class="snode__dot">2</span><span class="snode__label">Transcript</span></li>
+      <li class="snode" data-node="2"><span class="snode__dot">3</span><span class="snode__label">Analysis</span></li>
+      <li class="snode" data-node="3"><span class="snode__dot">4</span><span class="snode__label">Script</span></li>
+      <li class="snode" data-node="4"><span class="snode__dot">5</span><span class="snode__label">Generate</span></li>
+    </ol>
+  </nav>
+
+  <main class="stage" id="stage">
+
+    <!-- STEP 1 — LINK -->
+    <section class="step is-active" data-step="0">
+      <p class="step__kicker">Step 1</p>
+      <h1 class="step__title">Paste an Instagram reel</h1>
+      <p class="step__hint">We’ll download the video and transcribe it. The next steps unlock once this finishes.</p>
+      <form class="linkform" id="linkForm">
+        <div class="field">
+          <label for="urlInput">Instagram URL</label>
+          <input id="urlInput" type="text" placeholder="https://www.instagram.com/reel/…" autocomplete="off" />
+          <small class="field__err" id="urlErr"></small>
+        </div>
+        <button type="submit" class="btn btn--solid" id="processBtn">Process video</button>
+        <button type="button" class="btn btn--ghost" id="sampleBtn">Use a sample link</button>
+      </form>
+    </section>
+
+    <!-- STEP 2 — TRANSCRIPT -->
+    <section class="step" data-step="1">
+      <p class="step__kicker">Step 2</p>
+      <h1 class="step__title">Transcript</h1>
+      <p class="step__hint">Video downloaded and transcribed. Review it, then run the analysis.</p>
+      <div class="card">
+        <div class="card__head">
+          <span class="tag tag--ok">Succeeded</span>
+          <span class="muted" id="transMeta">Video by @creator · 1,523 chars</span>
+          <a class="link" id="srcLink" href="#" onclick="return false">Download / play source</a>
+        </div>
+        <div class="transcript" id="transcriptBox"></div>
+      </div>
+      <div class="step__actions">
+        <button class="btn btn--ghost" data-back>← Back</button>
+        <button class="btn btn--solid" id="toAnalyze">Analyze video →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3 — ANALYSIS -->
+    <section class="step" data-step="2">
+      <p class="step__kicker">Step 3</p>
+      <h1 class="step__title">Teardown analysis</h1>
+      <p class="step__hint">We decoded what makes this reel work, component by component.</p>
+      <div class="teardown" id="teardownGrid"></div>
+      <div class="step__actions">
+        <button class="btn btn--ghost" data-back>← Back</button>
+        <button class="btn btn--solid" id="toScript">Generate accounting script →</button>
+      </div>
+    </section>
+
+    <!-- STEP 4 — SCRIPT -->
+    <section class="step" data-step="3">
+      <p class="step__kicker">Step 4</p>
+      <h1 class="step__title">Choose &amp; edit your script</h1>
+      <p class="step__hint">Three versions, rewritten for accountants. Pick one, then edit every line below.</p>
+      <div class="script-options" id="scriptOptions"></div>
+      <div class="script-editor" id="scriptEditor"></div>
+
+      <div class="controls">
+        <div class="control">
+          <span class="control__label">Quality</span>
+          <div class="segment" id="qualitySeg">
+            <button type="button" data-q="480">480p</button>
+            <button type="button" data-q="720">720p</button>
+            <button type="button" data-q="1080" class="is-on">1080p</button>
+          </div>
+        </div>
+        <div class="control">
+          <label class="control__label" for="presenter">Presenter</label>
+          <select id="presenter">
+            <option>Daniel Smith</option>
+            <option>Jane Cooper</option>
+            <option>Jacob Jones</option>
+            <option>Ava Martinez</option>
+            <option>Marcus Chen</option>
+            <option>Priya Patel</option>
+            <option>Liam O’Brien</option>
+            <option>Sophia Rossi</option>
+            <option>Noah Williams</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="step__actions">
+        <button class="btn btn--ghost" data-back>← Back</button>
+        <button class="btn btn--solid" id="toGenerate">Generate video →</button>
+      </div>
+    </section>
+
+    <!-- STEP 5 — GENERATE / DOWNLOAD -->
+    <section class="step" data-step="4">
+      <p class="step__kicker">Step 5</p>
+      <h1 class="step__title">Generate &amp; download</h1>
+      <p class="step__hint">Rendering your reel with the chosen presenter. Finalize the caption and hashtags, then download the video.</p>
+      <div class="render">
+        <div class="render__screen" id="renderScreen">
+          <div class="render__play">▶</div>
+        </div>
+        <div class="render__side">
+          <div class="render__row"><span>Presenter</span><b id="rPresenter">Daniel Smith</b></div>
+          <div class="render__row"><span>Title</span><b id="rTitle">—</b></div>
+          <div class="render__row"><span>Format</span><b id="rFormat">Vertical · 0:20 · 1080p · WebM</b></div>
+          <div class="render__row"><span>Status</span><b id="rStatus">Rendering…</b></div>
+        </div>
+      </div>
+
+      <div class="export" id="exportBlock">
+        <div class="sc-row"><label>Caption</label><textarea id="finalCaption" rows="3"></textarea></div>
+        <div class="sc-row"><label>Hashtags</label><input id="finalHashtags" class="hashtags" /></div>
+        <button class="btn btn--solid" id="downloadBtn" disabled>Download video</button>
+      </div>
+
+      <div class="done" id="doneBlock" hidden>
+        <div class="done__check">✓</div>
+        <h2>Downloaded.</h2>
+        <p>Your reel, caption, and hashtags are ready to post. Hours of work, completed in minutes.</p>
+        <button class="btn btn--ghost" id="againBtn">Run another reel</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- processing overlay -->
+  <div class="proc" id="proc" hidden>
+    <div class="proc__box">
+      <div class="proc__grid" id="procGrid"></div>
+      <p class="proc__label" id="procLabel">Working…</p>
+      <div class="proc__bar"><span id="procBar"></span></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
